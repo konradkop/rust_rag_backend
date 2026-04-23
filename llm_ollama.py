@@ -97,12 +97,22 @@ def route_query(state: AgentState):
     Return only one word.
     """)
 
+
     result = model.invoke([
         prompt,
         HumanMessage(content=text)
     ])
 
-    return result.content.strip().lower()
+    raw = result.content.strip().lower()
+
+    if "rag" in raw or "rust" in raw:
+        return "rag"
+    elif "tool" in raw or "math" in raw:
+        return "tools"
+    elif "block" in raw or "other language" in raw:
+        return "blocked"
+
+    return "rag"
 
 
 def blocked_node(state: AgentState):
