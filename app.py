@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from llm_ollama import run_agent
+from llm_chatgpt import run_agent
 from huggingface_utils import hugembeddings
 from db import get_pool, init_pool
 from fastapi.middleware.cors import CORSMiddleware

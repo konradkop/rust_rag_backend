@@ -31,8 +31,8 @@ def subtract(a: int, b: int):
     return a - b
 
 tools = [add, multiply, subtract]
-model = ChatOllama(model="llama3.1")
-tool_model = ChatOllama(model="llama3.1").bind_tools(tools)
+model = ChatOllama(model="llama3.1", keep_alive="-1" )
+tool_model = ChatOllama(model="llama3.1", keep_alive="-1").bind_tools(tools)
 
 def model_call(state: AgentState) -> AgentState:
     system_prompt = SystemMessage(content="""You are a helpful Rust documentation assistant. 
